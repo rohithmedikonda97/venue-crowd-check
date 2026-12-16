@@ -7,6 +7,8 @@ The model is a CSRNet with a VGG-16 frontend, trained on ShanghaiTech Part B. It
 
 **What it is for:** a rough first look at one photo. It is a student project and it makes mistakes. Do not use it to decide if a place is safe.
 
+**Live version:** https://venue-crowd-check.onrender.com (free server, so one photo can take a minute or more)
+
 ## Run it on Windows (Python 3.11 or newer)
 
 ```
