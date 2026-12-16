@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set number = estimate.count | round | int %}
+{% block title %}About {{ number }} people - Venue Crowd Check{% endblock %}
+{% macro at(value) %}{{ (100 * value / scale) | round(2) }}%{% endmacro %}
+{% block main %}
+<section class="sign {{ status }}">
+  <div class="sign-count">
+    <h1>About {{ number }} {{ "person" if number == 1 else "people" }}</h1>
+    <p>Likely between {{ estimate.low }} and {{ estimate.high }}</p>
+  </div>
+  <p class="sign-verdict">
+    {% if status == "under" %}<strong>Under the limit of {{ limit }}.</strong> Even the top of the range is inside it.
+    {% elif status == "over" %}<strong>Over the limit of {{ limit }}.</strong> Even the bottom of the range is past it.
+    {% elif status == "close" %}<strong>Too close to call.</strong> The limit of {{ limit }} is inside the range, so count by hand.
+    {% else %}<strong>No limit was given.</strong> Add one to compare it with this estimate.{% endif %}
+  </p>
+</section>
+
+<section class="gauge" aria-hidden="true">
+  <div class="track">
+    <span class="range" style="left:{{ at(estimate.low) }};width:{{ at(estimate.high - estimate.low) }}"></span>
+    <span class="middle" style="left:{{ at(estimate.count) }}"></span>
+    {% if limit %}<span class="limit" style="left:{{ at(limit) }}"><b>Limit {{ limit }}</b></span>{% endif %}
+  </div>
+  <div class="ends"><span>0</span><span>{{ scale | round | int }} people</span></div>
+</section>
+
+<div class="detail">
+  <section class="view">
+    <div class="switch" role="radiogroup" aria-label="Picture">
+      <label><input type="radio" name="view" value="heat" checked>Where the people are</label>
+      <label><input type="radio" name="view" value="photo">Your photo</label>
+    </div>
+    <div class="frame">
+      <img class="heat" src="{{ heat }}" alt="The photo in grey, with yellow and red over the places where the model found people">
+      <img class="photo" src="{{ photo }}" alt="The photo you chose">
+      <div class="zones">{% for row in estimate.zones %}{% for zone in row %}<span{% if zone == busiest %} class="busiest"{% endif %}>{{ zone | round | int }}</span>{% endfor %}{% endfor %}</div>
+    </div>
+    <p class="caption">Each number is the estimate for that part of the photo. The busiest part has a white outline. The numbers are rounded, so they may not add up exactly.</p>
+  </section>
+  <section class="trust">
+    <h2>How sure is it?</h2>
+    <p>On the {{ facts.val_photos }} validation photos, the true count was inside a range like this one about 8 times out of 10. Photos that look different from a busy street can be further off.</p>
+    {% if estimate.unusual %}<p class="notice">This is more people than in any photo the model learned from ({{ facts.largest_train_count }}), so be extra careful with this number.</p>{% endif %}
+    <a class="button" href="{{ url_for('home') }}">Count another photo</a>
+  </section>
+</div>
+{% endblock %}

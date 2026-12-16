@@ -1,0 +1,103 @@
+{
+  "parity": [
+    {
+      "file": "IMG_332.jpg",
+      "people_in_labels": 15,
+      "notebook": 14.029731779217277,
+      "app": 14.029733810852257,
+      "difference": 2.0316349793603194e-06,
+      "largest_zone_difference": 1.445082019380095e-06
+    },
+    {
+      "file": "IMG_7.jpg",
+      "people_in_labels": 118,
+      "notebook": 93.99617281747449,
+      "app": 93.99617517203181,
+      "difference": 2.3545573242245155e-06,
+      "largest_zone_difference": 6.562286223754654e-06
+    },
+    {
+      "file": "IMG_30.jpg",
+      "people_in_labels": 287,
+      "notebook": 295.5420411888095,
+      "app": 295.5420457221684,
+      "difference": 4.5333588900575705e-06,
+      "largest_zone_difference": 1.1336159786878852e-05
+    }
+  ],
+  "unseen": [],
+  "invalid": [
+    {
+      "input": "No file chosen",
+      "status": 400,
+      "message": "No photo was chosen. Choose one first.",
+      "app_still_running": true
+    },
+    {
+      "input": "A text file",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file.",
+      "app_still_running": true
+    },
+    {
+      "input": "A text file renamed to .jpg",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file.",
+      "app_still_running": true
+    },
+    {
+      "input": "An empty .jpg file",
+      "status": 400,
+      "message": "That file is empty. Choose a different photo.",
+      "app_still_running": true
+    },
+    {
+      "input": "Half of a photo",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file.",
+      "app_still_running": true
+    },
+    {
+      "input": "A photo of 40 x 40 pixels",
+      "status": 400,
+      "message": "That photo is only 40 x 40 pixels. Each side needs at least 128.",
+      "app_still_running": true
+    },
+    {
+      "input": "A limit that is not a number",
+      "status": 400,
+      "message": "The limit must be a whole number from 1 to 100000, or left empty.",
+      "app_still_running": true
+    },
+    {
+      "input": "A file over 15 MB",
+      "status": 413,
+      "message": "That file is too large. The limit is 15 MB.",
+      "app_still_running": true
+    }
+  ],
+  "timing": {
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "runs": 15,
+    "photo_size": [
+      1024,
+      768
+    ],
+    "model": {
+      "median_s": 2.45035949999874,
+      "slowest_s": 2.7608376999996835
+    },
+    "whole_page": {
+      "median_s": 2.578409299996565,
+      "slowest_s": 2.781306400007452
+    }
+  },
+  "problems": [
+    "1.jpg: put your own count at the end of the name, like station_34.jpg",
+    "2.jpg: put your own count at the end of the name, like station_34.jpg",
+    "3.jpg: put your own count at the end of the name, like station_34.jpg",
+    "put at least three of your own photos in samples/unseen"
+  ]
+}

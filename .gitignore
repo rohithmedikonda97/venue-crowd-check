@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+.ipynb_checkpoints/
+work/
+# Dataset photos and my own test photos show real people, so they stay on the laptop
+samples/**/*.jpg
+samples/**/*.jpeg
+samples/**/*.png
+samples/**/*.webp

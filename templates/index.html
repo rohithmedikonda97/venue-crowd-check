@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+<form class="ask" action="{{ url_for('count_page') }}" method="post" enctype="multipart/form-data">
+  <div class="ask-text">
+    <h1>How many people are here?</h1>
+    <p>Choose a photo of a crowd. You get an estimate, the range it is likely to be in, and which part of the photo is busiest.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <div class="field">
+      <label for="limit">Most people allowed here (optional)</label>
+      <input id="limit" name="limit" type="number" inputmode="numeric" min="1" max="100000" placeholder="e.g. 150">
+      <p class="hint">Add this to compare the estimate with your limit.</p>
+    </div>
+    <button type="submit">Count people</button>
+    <p class="wait" role="status" hidden>Counting. This takes a few seconds on a laptop and longer on the free online version.</p>
+  </div>
+  <label class="drop" for="photo">
+    <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+    <img alt="The photo you chose" hidden>
+    <span class="drop-text"><strong>Choose a photo</strong><span>JPG, PNG or WebP, up to 15 MB. The model learned from photos of busy streets.</span></span>
+  </label>
+</form>
+{% endblock %}
+{% block script %}<script src="{{ url_for('static', filename='preview.js') }}"></script>{% endblock %}

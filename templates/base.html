@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Venue Crowd Check{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23006b45'/%3E%3Ccircle cx='8' cy='5' r='2.4' fill='white'/%3E%3Cpath d='M3 14c0-4 2-5.600 5-5.600S13 10 13 14z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top"><a href="{{ url_for('home') }}">Venue Crowd Check</a></header>
+  <main>{% block main %}{% endblock %}</main>
+  <footer class="about">
+    <h2>What this is for</h2>
+    <p>This is a student project that estimates how many people are in one photo. It learned from {{ facts.train_photos }} street photos. On {{ facts.val_photos }} other photos from the same dataset it was wrong by about {{ facts.val_mae | round | int }} people on average, and by more when the crowd was bigger.</p>
+    <p>Use it for a rough first look. Do not use it to decide if a place is safe, to let people in or to plan an evacuation. Trained staff and a proper door count must do that. It only counts people it can see, and it can give a number for a photo with no people in it. Your photo is not saved.</p>
+  </footer>
+  {% block script %}{% endblock %}
+</body>
+</html>

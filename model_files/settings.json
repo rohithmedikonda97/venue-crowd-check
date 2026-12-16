@@ -1,0 +1,27 @@
+{
+  "model": "CSRNet, VGG-16 frontend, ShanghaiTech Part B",
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "stride": 8,
+  "max_side": 1024,
+  "range_factor": 1.27337284830706,
+  "range_level": 0.8,
+  "range_check": "32 of 40",
+  "train_photos": 360,
+  "val_photos": 40,
+  "largest_train_count": 576,
+  "val_mae": 9.936633171787918,
+  "val_rmse": 16.597911176260283,
+  "val_bias": -2.828427591649578,
+  "best_epoch": 27,
+  "epochs_run": 30,
+  "same_split_as_milestone_2": true
+}
